@@ -1,0 +1,28 @@
+﻿# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Client-confidential material
+data/
+docs/
+evidence/
+artifacts/
+predictions.csv
+PRIVATE_DATA_WARNING.md
+memo_to_ritu.*
+recording_script.md
+submission_form_draft.md
+
+# Operating system files
+.DS_Store
+Thumbs.db
