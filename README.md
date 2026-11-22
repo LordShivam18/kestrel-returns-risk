@@ -17,7 +17,31 @@ The application explicitly checks for all three before loading the model
 
 # Kestrel Home — Returns Risk (Variant A)
 
-A local, pre-dispatch return-risk scoring service with an employee screen, a CatBoost model, and the required `predictions.csv`.
+# Kestrel Home — Returns Risk (Variant A)
+
+A local, pre-dispatch return-risk scoring application featuring a CatBoost model, FastAPI backend, employee dashboard and prediction pipeline.
+
+## Repository and Data Availability
+
+This repository contains the application source code, training and analysis scripts, dependencies, documentation and automated tests.
+
+For confidentiality reasons, original customer datasets, operational documents, trained model artefacts, order-level predictions and detailed validation files are excluded from this repository.
+
+The prediction service requires the following files to be provisioned separately through an authorised secure channel:
+
+| Required file | Status |
+|---|---|
+| `artifacts/returns_model.cbm` | Excluded |
+| `data/customers.csv` | Excluded |
+| `data/products.csv` | Excluded |
+
+The training and prediction pipeline additionally requires the original five input CSV files from the supplied project pack.
+
+The application checks for the required model and reference files during initialisation. Without them, the service cannot generate predictions.
+
+No paid external AI API or external model-hosting service is required.
+
+The complete working package and submission outputs are maintained separately from this source-code repository.
 
 > **Confidentiality decision:** Operations Policy v4.1 §10 says customer and operational data must not be published, uploaded to public repositories, or shared beyond the engagement team. The brief's request for a *public* GitHub repository and a root-level `predictions.csv` conflicts with that policy. This working package contains customer data, order IDs, model artefacts and predictions, so keep this repository/private ZIP within the engagement team. Do not push this folder to a public GitHub repository or use a public Google Drive link unless Kestrel gives written authorisation. This decision prioritises the supplied client policy over the conflicting publication instruction.
 
@@ -130,17 +154,35 @@ python -m unittest discover -s tests -v
 
 Tests cover the local health route, the employee screen, a single-record prediction, invalid SKU handling, the predictions schema, row count, score bounds, and input-order alignment.
 
-## 8. File map
+## 8. File Map
 
-- `predictions.csv` — required output; one row per test order.
-- `app/` — FastAPI endpoint, feature generation, local model runtime, HTML screen.
-- `artifacts/returns_model.cbm` — fitted model; confidential derived artefact.
-- `data/` — original source CSVs; confidential and must not be publicly uploaded.
-- `evidence/` — chronological validation metrics, feature importance, calibration deciles, data-quality checks, operating economics and a false-positive/false-negative profile.
-- `docs/` — supplied policy and email thread for traceability.
-- `memo_to_ritu.docx` / `.md` — one-page business memo.
-- `submission_form_draft.md` — drafted answers; add private links and your actual hours.
-- `recording_script.md` — narration and click path for the required three-minute recording.
+### Included in this repository
+
+- `app/` — FastAPI application, feature engineering, model runtime and employee-facing HTML dashboard.
+- `scripts/` — model training, prediction generation and error analysis scripts.
+- `tests/` — automated tests for the API, dashboard and prediction pipeline.
+- `requirements.txt` — Python dependencies required to install and run the application.
+- `.env.example` — example environment configuration; no paid API keys are required.
+- `.gitignore` — prevents confidential data, local environments, generated files and temporary files from being committed.
+- `README.md` — project overview, setup instructions, methodology, validation results and limitations.
+
+### Excluded from this repository
+
+The following files are retained locally or supplied separately through an authorised channel because they contain confidential or sensitive project material:
+
+- `predictions.csv` — required submission output containing one prediction per test order; shared separately through an approved channel.
+- `artifacts/returns_model.cbm` — trained CatBoost model; confidential derived artefact.
+- `data/` — original customer, product, training and test datasets.
+- `evidence/` — detailed validation metrics, calibration results, feature importance, data-quality reports and screenshots.
+- `docs/` — original client email thread, operational policy and source documents.
+- `memo_to_ritu.docx` / `.md` / `.pdf` — separate business memo deliverables.
+- `submission_form_draft.md` — preparation notes for the submission form.
+- `recording_script.md` — screen-recording narration and demonstration instructions.
+- `PRIVATE_DATA_WARNING.md` — local confidentiality reminder.
+
+**Runtime note:** The repository contains the application source code but does not include the trained model or customer/product reference files. An authorised user must provision `artifacts/returns_model.cbm`, `data/customers.csv` and `data/products.csv` separately through an approved secure channel before the prediction service can run successfully.
+
+This separation keeps the source-code repository lightweight while respecting the project's confidentiality requirements.
 
 ## 9. Known limitations
 
