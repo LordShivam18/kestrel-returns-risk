@@ -17,8 +17,6 @@ The application explicitly checks for all three before loading the model
 
 # Kestrel Home — Returns Risk (Variant A)
 
-# Kestrel Home — Returns Risk (Variant A)
-
 A local, pre-dispatch return-risk scoring application featuring a CatBoost model, FastAPI backend, employee dashboard and prediction pipeline.
 
 ## Repository and Data Availability
