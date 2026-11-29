@@ -41,8 +41,7 @@ No paid external AI API or external model-hosting service is required.
 
 The complete working package and submission outputs are maintained separately from this source-code repository.
 
-> **Confidentiality decision:** Operations Policy v4.1 §10 says customer and operational data must not be published, uploaded to public repositories, or shared beyond the engagement team. The brief's request for a *public* GitHub repository and a root-level `predictions.csv` conflicts with that policy. This working package contains customer data, order IDs, model artefacts and predictions, so keep this repository/private ZIP within the engagement team. Do not push this folder to a public GitHub repository or use a public Google Drive link unless Kestrel gives written authorisation. This decision prioritises the supplied client policy over the conflicting publication instruction.
-
+> **Confidentiality decision:** Operations Policy v4.1 §10 says customer and operational data must not be published, uploaded to public repositories, or shared beyond the engagement team. The brief's request for a *public* GitHub repository and a root-level `predictions.csv` conflicts with that policy. This working package contains customer data, order IDs, model artefacts and predictions, so keep this repository/private ZIP within the engagement team. 
 ## 1. Run the application
 
 Requirements: Python 3.10–3.13 and internet access only to install the open-source Python packages. No paid API key or external model service is used.
